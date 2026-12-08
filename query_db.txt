@@ -1,0 +1,43 @@
+CREATE DATABASE IF NOT EXISTS airline_db;
+USE airline_db;
+
+-- Passengers table
+CREATE TABLE passengers (
+    passenger_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(15) NOT NULL
+);
+
+-- Flights table
+CREATE TABLE flights (
+    flight_id INT AUTO_INCREMENT PRIMARY KEY,
+    flight_number VARCHAR(20) NOT NULL,
+    departure VARCHAR(100) NOT NULL,
+    arrival VARCHAR(100) NOT NULL,
+    seats_available INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL  -- Price in ₹ (supports decimals)
+);
+
+-- Bookings table
+CREATE TABLE bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    passenger_id INT NOT NULL,
+    flight_id INT NOT NULL,
+    seats_booked INT NOT NULL,
+    FOREIGN KEY (passenger_id) REFERENCES passengers(passenger_id) ON DELETE CASCADE,
+    FOREIGN KEY (flight_id) REFERENCES flights(flight_id) ON DELETE CASCADE
+);
+
+
+
+-- Insert sample passengers
+INSERT INTO passengers (name, email, phone) VALUES
+('John Doe', 'john@example.com', '9876543210'),
+('Jane Smith', 'jane@example.com', '9123456780');
+
+-- Insert sample flights
+INSERT INTO flights (flight_number, departure, arrival, seats_available, price) VALUES
+('AI101', 'Delhi', 'Mumbai', 120, 4500.00),
+('AI102', 'Mumbai', 'Bangalore', 80, 3500.00),
+('AI103', 'Chennai', 'Kolkata', 100, 5000.00);

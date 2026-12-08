@@ -1,0 +1,24 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config.local.php
+
+# Database backups and real data
+*_backup.sql
+airline_db.sql
+
+# Temporary and debug files
+test.php
+test_db.php
+*.log
+
+# Windows files
+Thumbs.db
+.DS_Store
+
+# Never publish SQL dumps
+*.sql
